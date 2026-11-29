@@ -65,6 +65,8 @@ The skill knows every size and rule shown above, and `check_assets.py` checks yo
 
 ## Install
 
+<p align="center"><img src="assets/install.png" alt="Install the skill in Claude Code, Claude.ai, Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf or ChatGPT" width="100%"></p>
+
 ### Option A: as a Claude Code plugin (recommended)
 
 In Claude Code:
@@ -133,6 +135,8 @@ For assistants that don't read skill folders, download **[`dist/app-store-releas
 - attach it to a chat and say *"follow this playbook to publish my app"*.
 
 ## Use it
+
+<p align="center"><img src="assets/use-it.png" alt="Example chat: asking Claude whether Apple will reject the app; the skill replies with a review audit" width="100%"></p>
 
 Just ask, for example:
 - *"publish this app on the App Store"*;
