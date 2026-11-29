@@ -25,6 +25,10 @@ It started from shipping a real SwiftUI + CloudKit app in 2026, and was then gen
 
 ## What it does
 
+- **Pre-submission review audit:**
+  - scans your code, build settings and Store metadata against Apple's App Review Guidelines (Safety, Performance, Business, Design, Legal);
+  - works for Swift, Objective-C, React Native, Expo and Flutter;
+  - returns a verdict and findings with `file:line` evidence, risk level and fix.
 - **Project hygiene:**
   - launch screen and orientation rules of the iOS 27 SDK;
   - sandbox and hardened runtime;
@@ -76,7 +80,14 @@ Use `<project>/.claude/skills/` instead to enable it for one project only.
 
 The exact menu labels may change; see Anthropic's help article on using skills in Claude.
 
-### Option D: Codex, Cursor, GitHub Copilot, Gemini CLI and other agents
+### Option D: OpenAI Codex plugin
+
+```bash
+codex plugin marketplace add Nexuss05/app-store-release-skill
+```
+Then open Codex, run `/plugins`, pick **App Store Release** and install it. Start a new thread and use `$app-store-release`, or just ask to get the app ready for review.
+
+### Option E: Cursor, GitHub Copilot, Gemini CLI and other agents
 
 The skill follows the open [Agent Skills](https://agentskills.io) format (`SKILL.md` + folders), which many coding agents read. The easiest way to install it into any of them is the [`skills`](https://github.com/vercel-labs/skills) CLI:
 
@@ -99,7 +110,7 @@ Manual install is just copying `skills/app-store-release/` into the agent's skil
 
 The paths come from the `skills` CLI and change as agents evolve, so check your agent's docs if one isn't picked up.
 
-### Option E: ChatGPT, Gemini and any other AI (single file)
+### Option F: ChatGPT, Gemini and any other AI (single file)
 
 For assistants that don't read skill folders, download **[`dist/app-store-release.md`](dist/app-store-release.md)**. It is one self-contained file: the workflow, every reference and the templates. You can:
 - add it as **knowledge** to a custom GPT, a Gemini Gem or a Claude Project;
@@ -110,6 +121,7 @@ For assistants that don't read skill folders, download **[`dist/app-store-releas
 
 Just ask, for example:
 - *"publish this app on the App Store"*;
+- *"will Apple reject this app? Audit it before I submit"*;
 - *"notarize my Mac app"*;
 - *"prepare the Apple Watch screenshots"*;
 - *"get Firebase ready for production"*;
@@ -132,13 +144,15 @@ These stay with you, by design:
 
 ```
 .claude-plugin/               Claude Code plugin + marketplace manifests
+.codex-plugin/, .agents/      Codex plugin + marketplace manifests (agents/openai.yaml: Codex UI)
 dist/                         single-file version + zip (built by scripts/build-dist.sh)
 skills/app-store-release/
   SKILL.md                    the workflow (always loaded)
   references/
-    platforms.md              iOS, iPadOS, macOS, watchOS, visionOS, tvOS, TestFlight
+    platforms.md              iOS, iPadOS, macOS, watchOS, visionOS, tvOS, React Native/Expo/Flutter, TestFlight
     backends.md               CloudKit, Firebase, Supabase, servers, push, IAP, accounts
     asc-api.md                driving App Store Connect quickly and verifiably
+    review-audit.md           guideline audit: what to grep, risk levels, report format
     web-pages.md              support/privacy/marketing pages and hosting
   templates/
     ExportOptions.plist                 App Store Connect upload
@@ -159,7 +173,7 @@ Claude reads only the reference files that apply to the app in front of it.
 
 ## Contributing
 
-Issues and pull requests are welcome. Corrections are especially useful when Apple changes a size, a rule or a screen. `main` is protected: changes are merged after the maintainer's review. See [SECURITY.md](SECURITY.md) for reporting security problems privately.
+Issues and pull requests are welcome. Use the **Skill feedback** issue form for false alarms, missed rejections or outdated rules. Corrections are especially useful when Apple changes a size, a rule or a screen. `main` is protected: changes are merged after the maintainer's review. See [SECURITY.md](SECURITY.md) for reporting security problems privately.
 
 ## Disclaimer
 
@@ -171,4 +185,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-<sub>Keywords: Agent Skills, SKILL.md, Claude Code skill, Codex skill, Cursor skill, GitHub Copilot skill, Gemini CLI skill, ChatGPT instructions, Claude skill, Agent Skills, Claude Code plugin, Anthropic, App Store Connect, App Store submission, iOS app release, TestFlight, Xcode archive upload, macOS notarization, Developer ID, Mac App Store, watchOS, visionOS, Apple Vision Pro, tvOS, iPadOS, App Store screenshots sizes, App Privacy, privacy policy generator, support page, GitHub Pages, Vercel, CloudKit production, Firebase, Supabase, APNs, StoreKit, in-app purchases, Add for Review checklist.</sub>
+<sub>Keywords: App Store Review Guidelines audit, app rejection checker, React Native App Store, Expo EAS submit, Flutter iOS release, Agent Skills, SKILL.md, Claude Code skill, Codex skill, Cursor skill, GitHub Copilot skill, Gemini CLI skill, ChatGPT instructions, Claude skill, Agent Skills, Claude Code plugin, Anthropic, App Store Connect, App Store submission, iOS app release, TestFlight, Xcode archive upload, macOS notarization, Developer ID, Mac App Store, watchOS, visionOS, Apple Vision Pro, tvOS, iPadOS, App Store screenshots sizes, App Privacy, privacy policy generator, support page, GitHub Pages, Vercel, CloudKit production, Firebase, Supabase, APNs, StoreKit, in-app purchases, Add for Review checklist.</sub>

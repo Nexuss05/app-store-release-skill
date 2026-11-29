@@ -1,6 +1,6 @@
 ---
 name: app-store-release
-description: "Use when an Apple-platform app must be prepared, uploaded, tested or submitted: iOS, iPadOS, macOS (Mac App Store or Developer ID + notarization), watchOS, visionOS, tvOS, TestFlight. Covers project and Info.plist requirements, archive/upload, App Store Connect records and multi-platform versions, metadata in many languages, screenshots and product-page art, support/privacy/marketing pages and their hosting (GitHub Pages, Vercel, own site), App Privacy, age rating, pricing, in-app purchases, review notes and demo accounts, getting a backend production-ready (CloudKit, Firebase, Supabase, own server, push notifications), and fixing 'Unable to Add for Review' or rejection issues."
+description: "Use when an Apple-platform app must be prepared, uploaded, tested or submitted: iOS, iPadOS, macOS (Mac App Store or Developer ID + notarization), watchOS, visionOS, tvOS, TestFlight. Covers project and Info.plist requirements, archive/upload, App Store Connect records and multi-platform versions, metadata in many languages, screenshots and product-page art, support/privacy/marketing pages and their hosting (GitHub Pages, Vercel, own site), App Privacy, age rating, pricing, in-app purchases, review notes and demo accounts, getting a backend production-ready (CloudKit, Firebase, Supabase, own server, push notifications), auditing code and metadata against the App Store Review Guidelines before submission (Swift, React Native, Expo, Flutter), and fixing 'Unable to Add for Review' or rejection issues."
 ---
 
 # Apple app release playbook
@@ -15,6 +15,7 @@ This is a step-by-step path from source code to **"Add for Review"**, for any Ap
 | uses CloudKit, Firebase, Supabase, its own server, push, in-app purchases, accounts | `references/backends.md`, the matching sections |
 | needs App Store Connect filled in quickly or verified | `references/asc-api.md` |
 | needs support/privacy/marketing pages and hosting | `references/web-pages.md` |
+| must be checked for App Review rejection risks (code, settings, metadata) | `references/review-audit.md` |
 
 Templates are in `templates/` (ExportOptions for App Store and Developer ID).
 
@@ -55,6 +56,7 @@ Before the first use, ask the user for these and remember them (agent memory, `C
 ## 0. Gather once, up front
 
 Ask only what's missing, in one question round:
+- **Stack:** Swift/SwiftUI, Objective-C, React Native, Expo, Flutter, Capacitor or a game engine. Cross-platform build notes are in `platforms.md`.
 - **Platforms:** iPhone, iPad, Mac (App Store / direct download / both), Apple Watch (companion or independent), Vision Pro (native or iPad-compatible), Apple TV.
 - **Name.** Max 30 characters, unique store-wide. Default to the bare brand; add a tagline only if the user wants one.
 - **Bundle ID**, primary category and secondary category.
@@ -173,6 +175,8 @@ Don't list obvious requirements, internal model numbers or other companies' app 
 
 ## 9. "Add for Review" checklist
 
+Run the **review audit** first (`references/review-audit.md`): it scans the code, settings and metadata for rejection risks and returns findings with `file:line` evidence and fixes. Then confirm the items below.
+
 - [ ] Newest build attached for each platform version (`VALID`), with the expected device family.
 - [ ] Name, subtitle, description, keywords, promotional text (and What's New for updates) in every locale.
 - [ ] Support URL in every version locale; Privacy Policy URL in every app-info locale.
@@ -210,7 +214,7 @@ A short demo video is attached.   ← only if it is
 
 ## 10. After submission
 
-- **Rejection.** Read the guideline cited. Reply in Resolution Center with specifics, or fix and resubmit. A metadata-only fix doesn't need a new build.
+- **Rejection.** Read the guideline cited, and re-run the matching section of `references/review-audit.md`. Reply in Resolution Center with specifics, or fix and resubmit. A metadata-only fix doesn't need a new build.
 - **Updates.**
   - New version in ASC, bump the version and build, write What's New.
   - Keep backends backward compatible with older app versions.

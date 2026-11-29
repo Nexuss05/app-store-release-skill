@@ -122,6 +122,25 @@ Two distribution routes. Pick per app, or do both.
   - **Top Shelf** image, 1920×720 or 2320×720 wide at @1x/@2x.
 - **Focus engine:** everything must be reachable with the Siri Remote. Review rejects touch-only UI.
 
+## Cross-platform stacks (React Native, Expo, Flutter, Capacitor)
+
+The Store rules are the same; only the build and upload steps differ. Native settings still live in the generated iOS project or its config, so the Info.plist, entitlements and device-family checks above apply.
+
+- **Expo (EAS):**
+  - Set `ios.bundleIdentifier`, `ios.buildNumber`, `ios.infoPlist`, `ios.supportsTablet` and `ios.privacyManifests` in `app.json` / `app.config.*`.
+  - Build with `eas build -p ios --profile production`, then upload with `eas submit -p ios` (it uses an ASC API key).
+  - `supportsTablet: false` keeps the app iPhone-only.
+  - `expo-updates` (OTA) may ship bug fixes, never new features or a changed purpose.
+- **React Native (bare):**
+  - Run `cd ios && pod install`, then archive the `.xcworkspace` (not the `.xcodeproj`) with the same `xcodebuild` commands.
+  - Make sure the Release scheme bundles the JS (no Metro dependency) and has dev menus off.
+- **Flutter:**
+  - Set the version and build in `pubspec.yaml` (`version: 1.2.0+7`).
+  - `flutter build ipa --release --export-options-plist=ExportOptions.plist` produces the `.ipa`. Upload it with Transporter or `xcrun altool`.
+  - Native settings are in `ios/Runner/Info.plist` and `Runner.xcodeproj`.
+- **Capacitor / Ionic / Cordova:** run `npx cap sync ios`, then archive the iOS project. The app must do more than show a website (guideline 4.2): use native features, offline states and real navigation.
+- **Game engines (Unity, Godot, Unreal):** export the Xcode project, then archive it like a native app. Check that the engine's privacy manifest and SDKs are included.
+
 ## TestFlight (all platforms)
 
 - **Internal testing:** up to 100 team members, no review, available right after processing.

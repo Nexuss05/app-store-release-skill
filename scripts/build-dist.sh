@@ -12,7 +12,7 @@ out=dist/app-store-release.md
   echo
   # SKILL.md without its YAML front matter
   awk 'NR==1 && /^---$/ {fm=1; next} fm && /^---$/ {fm=0; next} !fm' "$SKILL/SKILL.md"
-  for ref in platforms backends asc-api web-pages; do
+  for ref in platforms backends review-audit asc-api web-pages; do
     echo
     echo "---"
     echo
@@ -32,7 +32,7 @@ out=dist/app-store-release.md
   echo '```xml'; cat "$SKILL/templates/ExportOptions-DeveloperID.plist"; echo '```'
 } > "$out"
 # references point to files that live in the same document here
-sed -i.bak -E 's#`references/([a-z-]+)\.md`#the "\1" section below#g; s#`(platforms|backends|asc-api|web-pages)\.md`#the "\1" section below#g' "$out" && rm -f "$out.bak"
+sed -i.bak -E 's#`references/([a-z-]+)\.md`#the "\1" section below#g; s#`(platforms|backends|review-audit|asc-api|web-pages)\.md`#the "\1" section below#g' "$out" && rm -f "$out.bak"
 rm -f dist/app-store-release.zip
 (cd skills && zip -qr ../dist/app-store-release.zip app-store-release -x '.*')
 echo "built $out ($(wc -w < "$out") words) and dist/app-store-release.zip"
