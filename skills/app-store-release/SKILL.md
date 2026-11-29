@@ -16,8 +16,9 @@ This is a step-by-step path from source code to **"Add for Review"**, for any Ap
 | needs App Store Connect filled in quickly or verified | `references/asc-api.md` |
 | needs support/privacy/marketing pages and hosting | `references/web-pages.md` |
 | must be checked for App Review rejection risks (code, settings, metadata) | `references/review-audit.md` |
+| needs screenshots, app previews, icon, header/search art or In-App Event images | `references/store-assets.md` |
 
-Templates are in `templates/` (ExportOptions for App Store and Developer ID).
+Templates are in `templates/`: ExportOptions for App Store and Developer ID, and `check_assets.py`, which validates image sizes, alpha and format before upload.
 
 ## Your defaults (fill in once)
 
@@ -144,9 +145,11 @@ Don't list obvious requirements, internal model numbers or other companies' app 
 
 ## 5. Graphics
 
-- Screenshot sets per platform and size, app previews, icons, header and search-results art: see `platforms.md`.
-- Capture with the DEBUG hooks on **one** simulator. Compose with Python/Pillow: background, caption per locale, optional device frame.
-- Check every locale for untranslated UI before uploading.
+Follow `references/store-assets.md`.
+- **Specs:** exact sizes per device and placement; previews (886×1920, 15–30 s); header 3840×1646 or universal 5244×2950 PNG; search results 3:2.
+- **The "never" list:** no prices, awards, ratings, other platforms, fake data, or anything that isn't 4+.
+- **Pipeline:** capture real screens on **one** simulator with the DEBUG demo hooks and a clean status bar, then compose with a script.
+- **Validate:** run `python3 templates/check_assets.py <folders>` before uploading, and check every locale for untranslated UI.
 
 ## 6. Support, privacy and marketing pages
 
@@ -193,23 +196,33 @@ Run the **review audit** first (`references/review-audit.md`): it scans the code
 - [ ] Backend in production and verified (§7).
 - [ ] Release option chosen (automatic, manual, scheduled; phased release for updates).
 
-Review notes template (English, ≤4000 chars):
+Review notes (English, ≤4000 chars). For a new app or a major version, use the six-part structure in `references/review-audit.md`:
+1. device screen recording;
+2. purpose;
+3. access and demo credentials, feature flags, new features described specifically;
+4. external services, including AI providers;
+5. regional differences;
+6. regulated-industry documents.
+
 ```
-<App> is … (one paragraph; mention any accessory it needs, sold separately).
+<App> is … (purpose: the problem it solves and for whom; any accessory it needs, sold separately).
 
 HOW TO GET STARTED
-Exact steps and button names; demo account if any.
+Exact steps and button names; demo account or "no login needed"; feature flags and how to enable them.
 
 TESTING WITHOUT <HARDWARE / SECOND DEVICE>
 What can be skipped, what still works, what is expected to fail.
 
-PRIVACY AND DATA
-Where data lives, encryption, retention, third-party SDKs.
+EXTERNAL SERVICES
+Auth, payments, AI providers (and where the AI consent appears), analytics, storage.
 
-PERMISSIONS
-Each permission and why.
+REGIONAL DIFFERENCES
+None — the app works the same in every region. (Or describe them.)
 
-A short demo video is attached.   ← only if it is
+PRIVACY AND PERMISSIONS
+Where data lives, encryption, retention; each permission and why.
+
+A screen recording on a physical device is attached.   ← only if it is
 ```
 
 ## 10. After submission

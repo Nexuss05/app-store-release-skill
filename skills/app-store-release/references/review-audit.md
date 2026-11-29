@@ -166,6 +166,124 @@ The guidelines change several times a year. Before trusting a rule here, check i
   - accurate developer information;
   - respond to App Review in good faith.
 
+## Submission requirements that block before review
+
+These aren't judged by a reviewer: the upload or submission fails outright. Verify the dates and details on Apple's news page.
+- **Current SDK.** Builds must be made with the latest required Xcode/SDK (the iOS 26 SDK or later since spring 2026). An old Xcode fails at upload, not at review.
+- **Age rating.** Answer the newer questions, including social or user-interaction features. Apps with feeds or chat get extra descriptors.
+- **Regulated medical device status** in App Store Connect, for health or medical apps distributed in the EEA, UK or US.
+- **Foldable iPhone screenshots.** Apple announced they will become required for submissions; check whether your submission date is affected and add the set (`store-assets.md`).
+- **Age-assurance laws** (several US states, Brazil, Australia, Singapore and others). If the app is distributed there and has age-sensitive features, check the obligations and Apple's age-range APIs.
+- **Privacy manifest.** `PrivacyInfo.xcprivacy` is needed whenever the app **or any SDK** touches required-reason APIs. Most apps qualify indirectly through analytics or crash SDKs.
+
+## Checklists by app type
+
+Run the universal checks first, then every list that matches the app.
+- **AI / generative AI:**
+  - **Third-party AI consent (5.1.2(i)).** Before the first request that sends prompts, photos, voice or documents to an external model, show a consent screen that **names the provider** and the data sent, with an explicit action, and keep a way to withdraw consent later (a Settings toggle).
+    - A request proxied through your own backend still counts as third-party.
+    - On-device Apple models don't count.
+    - Name the provider in the privacy policy and in App Privacy "Data shared".
+    - Grep for provider endpoints and SDKs (`api.openai.com`, `generativelanguage.googleapis.com`, `api.anthropic.com`, `openrouter.ai`, Firebase AI / Vertex) and for the consent gate.
+  - **Moderation** of generated content (see 1.2), plus a report button.
+  - **China mainland.** Brand names of foreign AI services (ChatGPT, OpenAI, Gemini, Claude, Midjourney…) and unlicensed generative features are not allowed. Apple checks **every** locale visible in China, not just Chinese. Either remove the names and features for that storefront, or exclude China.
+- **Subscriptions / IAP:**
+  - The **billed amount** is the most prominent price on the paywall. A derived "per month" figure, or the trial wording, must be visually secondary (size, weight, colour, position).
+  - Trial length and what happens after it are clear.
+  - **Terms of Use and Privacy Policy links in both** the App Store description (or the EULA field) **and** the in-app purchase screen. A missing link in either place is its own rejection.
+  - Restore Purchases.
+  - Every IAP product can be found by the reviewer, or is explained in the notes.
+- **Social / UGC:**
+  - filtering, reporting, immediate blocking, a contact method and terms accepted before posting (1.2);
+  - be ready to send a screen recording of reporting and blocking.
+- **Kids category:**
+  - no third-party analytics or ads;
+  - parental gates before links, purchases and settings;
+  - age-appropriate content;
+  - COPPA/GDPR-K compliant privacy policy.
+- **Health & fitness:**
+  - claims backed by evidence;
+  - disclaimers;
+  - HealthKit data never used for ads or sold;
+  - regulated medical device status set;
+  - the clearance (e.g. FDA) linked in the review notes where applicable.
+- **Games:**
+  - loot box odds shown;
+  - no real-money gambling without a licence and geo-restriction;
+  - Game Center not used for spam;
+  - emulators and mini-games inside the app follow the rules too.
+- **macOS:**
+  - sandbox on (App Store);
+  - **every entitlement justified**, since Apple asks about each one, and `com.apple.security.temporary-exception.*` gets extra scrutiny;
+  - no self-updating outside the Store;
+  - no installing helpers or launch agents without consent.
+- **Crypto & finance:**
+  - no mining on device;
+  - exchanges, wallets and trading need licences and an organization account;
+  - no promoting unregistered securities.
+- **VPN:**
+  - Network Extension APIs and an organization account;
+  - a clear statement of what data is collected;
+  - licence information in the review notes for countries that require it.
+
+## Entitlements and capabilities audit
+
+List what the app declares and match each item to real code. Apple asks you to justify, or remove, anything unused.
+```bash
+find . -name "*.entitlements" -not -path "*/build/*" -not -path "*/.build/*" -exec plutil -p {} \;
+/usr/libexec/PlistBuddy -c "Print :UIBackgroundModes" path/to/Info.plist
+```
+Match them with the code:
+
+| Entitlement / mode | Look for |
+|---|---|
+| `aps-environment` | push registration code |
+| HealthKit | `HKHealthStore` |
+| iCloud | `CKContainer` / `NSUbiquitous…` |
+| App Groups | shared `UserDefaults(suiteName:)` or container use |
+| background `location` | `allowsBackgroundLocationUpdates` |
+| background `audio` | playback that continues in the background |
+| `fetch` / `processing` | `BGTaskScheduler` |
+| macOS `network.server` | a listener (`NWListener`…) |
+
+Remove what isn't used. For the rest, explain in the review notes why it's needed.
+
+## Sign in with Apple details
+
+- Don't ask again for the name or email that Sign in with Apple already provided.
+- Accept relay addresses. Apple's private relay domains change over time (e.g. `privaterelay.appleid.com` and newer `private.icloud.com` addresses), so never hard-code a single domain check.
+- Handle credential revocation (the app should notice and sign out).
+
+## Feature flags and review
+
+Remote flags are allowed, but every feature a flag can turn on must be **in the reviewed build**, **reachable by the reviewer**, and **described in the review notes**, including how to enable it. Never detect the review environment (sandbox receipts, TestFlight, Apple IP ranges) in order to hide or change behaviour. That is treated as bait-and-switch and can end the developer account.
+
+## Review notes for a new app or a major version
+
+Apple expects six parts. Missing ones are a frequent cause of "Information Needed" or a rejection under 2.1.
+1. **Screen recording on a physical device.**
+   - It starts at app launch and walks through the core flow.
+   - Include whichever of these the app has: sign-up/login **and account deletion**, purchases or subscriptions, UGC reporting and blocking, and every permission prompt.
+2. **Purpose:** the problem the app solves and for whom.
+3. **Access:**
+   - demo credentials, or "no login needed";
+   - steps to reach non-obvious features;
+   - every feature flag and how to enable it;
+   - specific descriptions of new or changed features. "Bug fixes and improvements" is not enough.
+4. **External services** used for core functionality: auth, payments, AI providers (and where the AI consent appears), analytics, storage, data providers.
+5. **Regional differences**, or a statement that the app works the same everywhere.
+6. **Regulated industries:** licences or clearances for health, finance, gambling, VPN, insurance, legal.
+
+## Fix, then re-check
+
+- After each fix, re-run the checks it affects and mark it resolved only when they pass.
+- Safe automatic fixes:
+  - trimming metadata over the length limits (show current vs maximum);
+  - removing competitor or platform names from metadata;
+  - adding the missing Terms/Privacy links.
+- Visual or UX fixes (paywall hierarchy, screenshots) need the user's review: describe the change and let them approve it.
+- To audit metadata without the browser, pull it into files first, using the ASC API, fastlane `deliver download_metadata`, or the community `asc` CLI (`asc metadata pull`). Grep across **all** locales.
+
 ## Report format
 
 Start with a one-line verdict: **"Ready"**, **"Ready after N fixes"**, or **"Blocked"**. Then one table per risk level that has findings:
@@ -175,6 +293,7 @@ Start with a one-line verdict: **"Ready"**, **"Ready after N fixes"**, or **"Blo
 | 1 | 5.1.1(v) | Account creation without in-app deletion | `Sources/Auth/SignUpView.swift:42` creates accounts; no deletion path found in Settings | Add "Delete account" in Settings that calls the backend deletion endpoint and signs out |
 
 Then:
+- **Passed:** one line per area that was checked and is clean, so the user sees what was covered.
 - **Needs verification:** things you couldn't confirm from the code, each with what to check.
 - **Metadata:** findings on name, subtitle, keywords, screenshots, header/search art and review notes.
 - **Not applicable:** sections skipped and why. Keep it to one line.

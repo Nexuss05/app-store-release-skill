@@ -14,8 +14,9 @@ This is a step-by-step path from source code to **"Add for Review"**, for any Ap
 | needs App Store Connect filled in quickly or verified | the "asc-api" section below |
 | needs support/privacy/marketing pages and hosting | the "web-pages" section below |
 | must be checked for App Review rejection risks (code, settings, metadata) | the "review-audit" section below |
+| needs screenshots, app previews, icon, header/search art or In-App Event images | the "store-assets" section below |
 
-Templates are in `templates/` (ExportOptions for App Store and Developer ID).
+Templates are in `templates/`: ExportOptions for App Store and Developer ID, and `check_assets.py`, which validates image sizes, alpha and format before upload.
 
 ## Your defaults (fill in once)
 
@@ -142,9 +143,11 @@ Don't list obvious requirements, internal model numbers or other companies' app 
 
 ## 5. Graphics
 
-- Screenshot sets per platform and size, app previews, icons, header and search-results art: see the "platforms" section below.
-- Capture with the DEBUG hooks on **one** simulator. Compose with Python/Pillow: background, caption per locale, optional device frame.
-- Check every locale for untranslated UI before uploading.
+Follow the "store-assets" section below.
+- **Specs:** exact sizes per device and placement; previews (886×1920, 15–30 s); header 3840×1646 or universal 5244×2950 PNG; search results 3:2.
+- **The "never" list:** no prices, awards, ratings, other platforms, fake data, or anything that isn't 4+.
+- **Pipeline:** capture real screens on **one** simulator with the DEBUG demo hooks and a clean status bar, then compose with a script.
+- **Validate:** run `python3 templates/check_assets.py <folders>` before uploading, and check every locale for untranslated UI.
 
 ## 6. Support, privacy and marketing pages
 
@@ -191,23 +194,33 @@ Run the **review audit** first (the "review-audit" section below): it scans the 
 - [ ] Backend in production and verified (§7).
 - [ ] Release option chosen (automatic, manual, scheduled; phased release for updates).
 
-Review notes template (English, ≤4000 chars):
+Review notes (English, ≤4000 chars). For a new app or a major version, use the six-part structure in the "review-audit" section below:
+1. device screen recording;
+2. purpose;
+3. access and demo credentials, feature flags, new features described specifically;
+4. external services, including AI providers;
+5. regional differences;
+6. regulated-industry documents.
+
 ```
-<App> is … (one paragraph; mention any accessory it needs, sold separately).
+<App> is … (purpose: the problem it solves and for whom; any accessory it needs, sold separately).
 
 HOW TO GET STARTED
-Exact steps and button names; demo account if any.
+Exact steps and button names; demo account or "no login needed"; feature flags and how to enable them.
 
 TESTING WITHOUT <HARDWARE / SECOND DEVICE>
 What can be skipped, what still works, what is expected to fail.
 
-PRIVACY AND DATA
-Where data lives, encryption, retention, third-party SDKs.
+EXTERNAL SERVICES
+Auth, payments, AI providers (and where the AI consent appears), analytics, storage.
 
-PERMISSIONS
-Each permission and why.
+REGIONAL DIFFERENCES
+None — the app works the same in every region. (Or describe them.)
 
-A short demo video is attached.   ← only if it is
+PRIVACY AND PERMISSIONS
+Where data lives, encryption, retention; each permission and why.
+
+A screen recording on a physical device is attached.   ← only if it is
 ```
 
 ## 10. After submission
@@ -261,13 +274,16 @@ Read the section for every platform the app ships on. Apple's own reference for 
   - `ITSAppUsesNonExemptEncryption`.
 - **Layout:** use size classes and geometry, not device checks. For foldables, check the folded and open sizes. Apple's resizability guidance applies.
 - **Screenshots:**
-  - Provide the largest iPhone class you support, e.g. 6.9": 1320×2868 or 1290×2796 portrait.
-  - Smaller classes scale from it unless you upload them. Accepted 6.3"-class sizes include 1206×2622 and 1179×2556.
-  - Landscape is the same numbers swapped. A foldable iPhone, when offered by ASC, takes its own set (e.g. 2853×2007).
-- **Product page art** (2026 ASC):
-  - header 5244×2950 PNG (or 3840×1646);
-  - search-results image 3840×2560 (or 5244×2950 / 1920×1280).
-- **App preview videos** (optional): 15–30 s, recorded on device or simulator, same aspect as the screenshot class.
+  - Ship the largest class: 6.9" at **1320×2868** (or 1290×2796 / 1260×2736). Smaller iPhones scale from it.
+  - The 6.3" class (1206×2622 / 1179×2556) is accepted too.
+  - Landscape is the same numbers swapped.
+  - A foldable iPhone (iPhone Duo) takes its own set: outer 1398×2034, inner 2007×2853.
+  - Full table: the "store-assets" section below.
+- **Product page art** (iOS 27+ viewers):
+  - header 21:9 at 3840×1646;
+  - search results 3:2, from 1920×1280 to 3840×2560;
+  - or one universal 16:9 asset at **5244×2950 PNG** for both.
+- **App preview videos** (optional): 15–30 s, iPhone resolution 886×1920 (landscape 1920×886), ≤ 30 fps, no device frames. Details in the "store-assets" section below.
 
 ### iPadOS
 
@@ -687,6 +703,124 @@ The guidelines change several times a year. Before trusting a rule here, check i
   - accurate developer information;
   - respond to App Review in good faith.
 
+### Submission requirements that block before review
+
+These aren't judged by a reviewer: the upload or submission fails outright. Verify the dates and details on Apple's news page.
+- **Current SDK.** Builds must be made with the latest required Xcode/SDK (the iOS 26 SDK or later since spring 2026). An old Xcode fails at upload, not at review.
+- **Age rating.** Answer the newer questions, including social or user-interaction features. Apps with feeds or chat get extra descriptors.
+- **Regulated medical device status** in App Store Connect, for health or medical apps distributed in the EEA, UK or US.
+- **Foldable iPhone screenshots.** Apple announced they will become required for submissions; check whether your submission date is affected and add the set (the "store-assets" section below).
+- **Age-assurance laws** (several US states, Brazil, Australia, Singapore and others). If the app is distributed there and has age-sensitive features, check the obligations and Apple's age-range APIs.
+- **Privacy manifest.** `PrivacyInfo.xcprivacy` is needed whenever the app **or any SDK** touches required-reason APIs. Most apps qualify indirectly through analytics or crash SDKs.
+
+### Checklists by app type
+
+Run the universal checks first, then every list that matches the app.
+- **AI / generative AI:**
+  - **Third-party AI consent (5.1.2(i)).** Before the first request that sends prompts, photos, voice or documents to an external model, show a consent screen that **names the provider** and the data sent, with an explicit action, and keep a way to withdraw consent later (a Settings toggle).
+    - A request proxied through your own backend still counts as third-party.
+    - On-device Apple models don't count.
+    - Name the provider in the privacy policy and in App Privacy "Data shared".
+    - Grep for provider endpoints and SDKs (`api.openai.com`, `generativelanguage.googleapis.com`, `api.anthropic.com`, `openrouter.ai`, Firebase AI / Vertex) and for the consent gate.
+  - **Moderation** of generated content (see 1.2), plus a report button.
+  - **China mainland.** Brand names of foreign AI services (ChatGPT, OpenAI, Gemini, Claude, Midjourney…) and unlicensed generative features are not allowed. Apple checks **every** locale visible in China, not just Chinese. Either remove the names and features for that storefront, or exclude China.
+- **Subscriptions / IAP:**
+  - The **billed amount** is the most prominent price on the paywall. A derived "per month" figure, or the trial wording, must be visually secondary (size, weight, colour, position).
+  - Trial length and what happens after it are clear.
+  - **Terms of Use and Privacy Policy links in both** the App Store description (or the EULA field) **and** the in-app purchase screen. A missing link in either place is its own rejection.
+  - Restore Purchases.
+  - Every IAP product can be found by the reviewer, or is explained in the notes.
+- **Social / UGC:**
+  - filtering, reporting, immediate blocking, a contact method and terms accepted before posting (1.2);
+  - be ready to send a screen recording of reporting and blocking.
+- **Kids category:**
+  - no third-party analytics or ads;
+  - parental gates before links, purchases and settings;
+  - age-appropriate content;
+  - COPPA/GDPR-K compliant privacy policy.
+- **Health & fitness:**
+  - claims backed by evidence;
+  - disclaimers;
+  - HealthKit data never used for ads or sold;
+  - regulated medical device status set;
+  - the clearance (e.g. FDA) linked in the review notes where applicable.
+- **Games:**
+  - loot box odds shown;
+  - no real-money gambling without a licence and geo-restriction;
+  - Game Center not used for spam;
+  - emulators and mini-games inside the app follow the rules too.
+- **macOS:**
+  - sandbox on (App Store);
+  - **every entitlement justified**, since Apple asks about each one, and `com.apple.security.temporary-exception.*` gets extra scrutiny;
+  - no self-updating outside the Store;
+  - no installing helpers or launch agents without consent.
+- **Crypto & finance:**
+  - no mining on device;
+  - exchanges, wallets and trading need licences and an organization account;
+  - no promoting unregistered securities.
+- **VPN:**
+  - Network Extension APIs and an organization account;
+  - a clear statement of what data is collected;
+  - licence information in the review notes for countries that require it.
+
+### Entitlements and capabilities audit
+
+List what the app declares and match each item to real code. Apple asks you to justify, or remove, anything unused.
+```bash
+find . -name "*.entitlements" -not -path "*/build/*" -not -path "*/.build/*" -exec plutil -p {} \;
+/usr/libexec/PlistBuddy -c "Print :UIBackgroundModes" path/to/Info.plist
+```
+Match them with the code:
+
+| Entitlement / mode | Look for |
+|---|---|
+| `aps-environment` | push registration code |
+| HealthKit | `HKHealthStore` |
+| iCloud | `CKContainer` / `NSUbiquitous…` |
+| App Groups | shared `UserDefaults(suiteName:)` or container use |
+| background `location` | `allowsBackgroundLocationUpdates` |
+| background `audio` | playback that continues in the background |
+| `fetch` / `processing` | `BGTaskScheduler` |
+| macOS `network.server` | a listener (`NWListener`…) |
+
+Remove what isn't used. For the rest, explain in the review notes why it's needed.
+
+### Sign in with Apple details
+
+- Don't ask again for the name or email that Sign in with Apple already provided.
+- Accept relay addresses. Apple's private relay domains change over time (e.g. `privaterelay.appleid.com` and newer `private.icloud.com` addresses), so never hard-code a single domain check.
+- Handle credential revocation (the app should notice and sign out).
+
+### Feature flags and review
+
+Remote flags are allowed, but every feature a flag can turn on must be **in the reviewed build**, **reachable by the reviewer**, and **described in the review notes**, including how to enable it. Never detect the review environment (sandbox receipts, TestFlight, Apple IP ranges) in order to hide or change behaviour. That is treated as bait-and-switch and can end the developer account.
+
+### Review notes for a new app or a major version
+
+Apple expects six parts. Missing ones are a frequent cause of "Information Needed" or a rejection under 2.1.
+1. **Screen recording on a physical device.**
+   - It starts at app launch and walks through the core flow.
+   - Include whichever of these the app has: sign-up/login **and account deletion**, purchases or subscriptions, UGC reporting and blocking, and every permission prompt.
+2. **Purpose:** the problem the app solves and for whom.
+3. **Access:**
+   - demo credentials, or "no login needed";
+   - steps to reach non-obvious features;
+   - every feature flag and how to enable it;
+   - specific descriptions of new or changed features. "Bug fixes and improvements" is not enough.
+4. **External services** used for core functionality: auth, payments, AI providers (and where the AI consent appears), analytics, storage, data providers.
+5. **Regional differences**, or a statement that the app works the same everywhere.
+6. **Regulated industries:** licences or clearances for health, finance, gambling, VPN, insurance, legal.
+
+### Fix, then re-check
+
+- After each fix, re-run the checks it affects and mark it resolved only when they pass.
+- Safe automatic fixes:
+  - trimming metadata over the length limits (show current vs maximum);
+  - removing competitor or platform names from metadata;
+  - adding the missing Terms/Privacy links.
+- Visual or UX fixes (paywall hierarchy, screenshots) need the user's review: describe the change and let them approve it.
+- To audit metadata without the browser, pull it into files first, using the ASC API, fastlane `deliver download_metadata`, or the community `asc` CLI (`asc metadata pull`). Grep across **all** locales.
+
 ### Report format
 
 Start with a one-line verdict: **"Ready"**, **"Ready after N fixes"**, or **"Blocked"**. Then one table per risk level that has findings:
@@ -696,6 +830,7 @@ Start with a one-line verdict: **"Ready"**, **"Ready after N fixes"**, or **"Blo
 | 1 | 5.1.1(v) | Account creation without in-app deletion | `Sources/Auth/SignUpView.swift:42` creates accounts; no deletion path found in Settings | Add "Delete account" in Settings that calls the backend deletion endpoint and signs out |
 
 Then:
+- **Passed:** one line per area that was checked and is clean, so the user sees what was covered.
 - **Needs verification:** things you couldn't confirm from the code, each with what to check.
 - **Metadata:** findings on name, subtitle, keywords, screenshots, header/search art and review notes.
 - **Not applicable:** sections skipped and why. Keep it to one line.
@@ -715,6 +850,159 @@ If a finding turns out to be a false alarm, a real rejection was missed, a rule 
   - what should have happened;
   - today's date.
 - Send only after explicit approval, with `gh issue create --repo Nexuss05/app-store-release-skill --title "[Feedback] <category>: <summary>" --body "..."`, or give the user the "New issue" link to file it themselves.
+
+---
+
+<!-- references/store-assets.md -->
+## Store assets: screenshots, previews, icon, header and search art
+
+Everything visual on the product page: what sizes are accepted, what Apple rejects, how to capture and compose, how to validate and upload. Apple updates these specs, so before exporting final files, re-check:
+- [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)
+- [App preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications)
+- [Creative assets specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications)
+- [Asset best practices and templates](https://developer.apple.com/app-store/asset-best-practices/)
+
+If those pages disagree with this file, follow Apple and tell the user what changed.
+
+### Rules for every image
+
+- **Allowed formats:** PNG or JPEG, RGB, **no alpha channel or transparency**. Transparent PNGs are refused, so flatten them onto a solid background.
+- **Exact pixel sizes only.** One pixel off and the upload fails.
+- **Every locale** the app lists gets its own localized text, or the text is left off.
+
+### Screenshots
+
+1–10 per device class and language. The first three can appear in search results, so they must explain the app on their own. App Store Connect scales the **largest** set down to smaller classes, never up. If the UI is the same, upload only the largest required size.
+
+| Device class | Accepted sizes (portrait; landscape is swapped) | Notes |
+|---|---|---|
+| iPhone 6.9" / 6.7" (Dynamic Island, large) | **1320×2868**, 1290×2796, 1260×2736 | the set to ship: covers every smaller iPhone |
+| iPhone 6.5" (Face ID, large) | 1284×2778, 1242×2688 | only needed if there is no 6.9" set |
+| iPhone 6.3" / 6.1" (Dynamic Island, medium) | 1206×2622, 1179×2556 | scaled if missing |
+| iPhone 6.1" / 5.8" (Face ID, medium) | 1170×2532, 1125×2436, 1080×2340 | scaled |
+| iPhone 5.5" / 4.7" (Home button) | 1242×2208 / 750×1334 | scaled |
+| Foldable iPhone (iPhone Duo) | outer 1398×2034, inner 2007×2853 | when the app supports it. Check whether ASC requires it for your submission date |
+| iPad 13" | **2064×2752**, 2048×2732 | **required if the app runs on iPad** (smaller iPads scale from it) |
+| Mac, Apple TV, Vision Pro, Apple Watch | see the "platforms" section below | each platform has its own set |
+
+### App previews (videos on the product page)
+
+| Rule | Value |
+|---|---|
+| Length / count | 15–30 s, up to 3 per device class and language; previews show **before** screenshots |
+| File | ≤ 500 MB, ≤ 30 fps; H.264 (.mov/.m4v/.mp4, ~10–12 Mbps, High profile ≤ 4.0) or ProRes 422 HQ |
+| Audio | stereo AAC 256 kbps or PCM, 44.1/48 kHz; works muted (autoplay is silent) |
+| Resolution | iPhone 6.9"–5.8": **886×1920** (landscape 1920×886); iPhone 5.5": 1080×1920; 4.7": 750×1334; iPad: 1200×1600; Mac / Apple TV: 1920×1080; Vision Pro: 3840×2160 |
+| Poster frame | defaults to ~5 s; pick it yourself, because it **can't be changed after approval** |
+| Content | screen captures of the real app only: no device frames, no hands, no footage that isn't the app |
+
+Recording and export:
+```bash
+xcrun simctl io booted recordVideo --codec h264 raw.mov        # script the taps so the flow is smooth
+ffmpeg -i edit.mov -vf "scale=886:1920:force_original_aspect_ratio=decrease,pad=886:1920:(ow-iw)/2:(oh-ih)/2,fps=30" \
+  -c:v libx264 -profile:v high -level 4.0 -b:v 11M -pix_fmt yuv420p -c:a aac -b:a 256k -ar 44100 -ac 2 preview.mp4
+```
+Processing after upload can take up to a day.
+
+### Product page header and search-results art (2026)
+
+These optional creative assets are shown to people on iOS / iPadOS 27 and later, alongside screenshots, not instead of them. They live in the app's **Asset Library** in ASC.
+- For a first release, submit them with the version.
+- Once a version is approved, they can be submitted **on their own**, without a new build.
+
+| Placement | Ratio | Image size | Video |
+|---|---|---|---|
+| Product page header | 21:9 | 3840×1646 (PNG/JPEG) | 3840×1646, 30/60 fps, 5–30 s, loops |
+| Search results | 3:2 | 1920×1280 up to 3840×2560 | same sizes, 5–30 s, muted, loops |
+| **Universal** (fills either placement) | 16:9 | **5244×2950, PNG only** | — |
+
+Safe areas:
+- Apple doesn't publish pixel values: design inside its templates and confirm the crop in ASC's **Preview** tool.
+- Good starting points:
+  - universal canvas, header crop: centre ~1400×960 px;
+  - search canvas: centre ~2170×1030 px.
+- Keep the focal point centred, and treat the edges as decoration that may be cropped.
+
+What each asset is for:
+- **Header:** a brand moment with one clear idea and little or no text.
+- **Search results:** what the app is at a glance (a short line plus 2–3 real screens). For iOS 27 users it replaces your first screenshots in search, so it must sell on its own.
+
+Videos loop, so the last frame must flow into the first.
+
+### In-App Events
+
+| Placement | Ratio | Image | Video |
+|---|---|---|---|
+| Event card | 16:9 | 1920×1080 – 3840×2160 | 15–30 s, 30/60 fps |
+| Event details | 9:16 | 1080×1920 – 2160×3840 | 15–30 s, 30/60 fps |
+
+Use the same style for both. Don't repeat the event badge text ("Live Event", "Major Update"…) in the art.
+
+### App icon
+
+- One **1024×1024** master: square, opaque, no rounded corners (the system masks it).
+- With Xcode 26+, build layered **Liquid Glass** icons in **Icon Composer** from one source for iPhone, iPad, Mac and Watch. Check light, dark and tinted appearances and small sizes (Spotlight, Settings).
+- No text that becomes unreadable small, no photos, no Apple product images.
+
+### Never put these in any asset
+
+- Prices, discounts, "free", "sale", or anything about price (it varies by country and goes stale).
+- URLs, © symbols, "Download now" calls to action.
+- Awards, rankings, press quotes, user or download counts, star ratings or testimonials you can't prove.
+- Apple's own badges: Editor's Choice, App of the Day, Apple Design Award. The Store shows those itself.
+- Other platforms or stores (Android, Google Play…) and competitors' names or logos.
+- UI that isn't in the build under review, or paid features shown as free.
+- Real people's personal data. Use plausible, clearly sample data.
+- Anything unsuitable for a **4+** audience, even if the app is rated higher.
+
+### Capture and compose
+
+1. **Real screens only.**
+   - Seed lived-in sample data through a DEBUG-only path, and write down what you used so captures can be reproduced.
+   - Jump to screens with deep links or demo flags (`xcrun simctl openurl booted "myapp://route"`) instead of tapping.
+2. **Clean status bar** on one simulator (boot only one at a time):
+   ```bash
+   xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+   xcrun simctl io booted screenshot raw/01-home.png
+   ```
+3. **Write the sequence:**
+   - slot 1 is the core promise;
+   - slots 2–3 are the two strongest features (still visible in search);
+   - slots 4–7 add depth (widgets, Live Activities, personalisation);
+   - slots 8–10 build trust (privacy claims only if true, accessibility, offline).
+
+   Headlines are two short lines that add meaning to the image rather than describe it.
+4. **Compose with a script**, so a UI or copy change rebuilds everything in seconds. Use Python/Pillow, or HTML rendered by headless Chrome.
+   - Use an exact canvas and the app's own palette and art.
+   - Frame the real capture (optional for screenshots, never for previews).
+   - Localize the captions.
+   - Flatten to RGB on save: Pillow `img.convert("RGB").save(...)`.
+5. **Study the category first**, i.e. the top apps for your main keyword. Borrow the *style* (rhythm, type scale), never their words or art.
+
+### Validate before upload
+
+Run `templates/check_assets.py` on the output folders. It checks every image's exact size against the accepted list, flags alpha channels, non-RGB colour modes and wrong formats, and enforces PNG for the 5244×2950 universal asset:
+```bash
+python3 templates/check_assets.py AppStore/screenshots AppStore/creative
+```
+Then look at a contact sheet and ask:
+- Does shot 1 explain the app on its own?
+- Is every number real, or obviously sample data?
+- Is the text readable at ~300 px wide?
+- Is there anything from the "never" list?
+
+### Upload
+
+- **Screenshots and previews:** on the version page (Media Manager) per device class and locale. Name files so they sort in story order (`01-…`, `02-…`). For many locales, use the file-input upload described in the "asc-api" section below, or a CLI.
+- **Header and search art:**
+  1. Product Page Information → Header and Search Results → choose the placement → upload or pick from the Asset Library → Save.
+  2. Preview the crops.
+  3. Approved assets can be archived; only assets still being prepared can be deleted.
+- **CLIs (optional):**
+  - fastlane `deliver` uploads screenshots from folders;
+  - the community `asc` CLI (`brew install asc`, uses an ASC API key) can upload screenshots, previews and Asset Library images and pull metadata.
+
+  Run `--help` before relying on exact flags.
 
 ---
 

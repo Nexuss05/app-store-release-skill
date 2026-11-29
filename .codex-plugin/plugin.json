@@ -1,6 +1,6 @@
 {
   "name": "app-store-release",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Ship Apple-platform apps (iOS, iPadOS, macOS, watchOS, visionOS, tvOS) from code to App Store review: pre-submission guideline audit, archive and upload, App Store Connect metadata, screenshots, privacy/support pages, backend production checks.",
   "author": { "name": "Nexuss05", "url": "https://github.com/Nexuss05" },
   "homepage": "https://github.com/Nexuss05/app-store-release-skill",

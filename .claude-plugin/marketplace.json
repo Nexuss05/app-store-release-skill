@@ -3,14 +3,14 @@
   "owner": { "name": "Nexuss05", "url": "https://github.com/Nexuss05" },
   "metadata": {
     "description": "Claude Code skill for releasing Apple-platform apps to the App Store.",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
       "name": "app-store-release",
       "source": "./",
       "description": "Ship iOS, iPadOS, macOS, watchOS, visionOS and tvOS apps from Xcode to App Store review, with backend production checks and the full review checklist.",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "author": { "name": "Nexuss05" },
       "homepage": "https://github.com/Nexuss05/app-store-release-skill",
       "license": "MIT",

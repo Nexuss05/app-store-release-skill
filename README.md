@@ -28,7 +28,14 @@ It started from shipping a real SwiftUI + CloudKit app in 2026, and was then gen
 - **Pre-submission review audit:**
   - scans your code, build settings and Store metadata against Apple's App Review Guidelines (Safety, Performance, Business, Design, Legal);
   - works for Swift, Objective-C, React Native, Expo and Flutter;
-  - returns a verdict and findings with `file:line` evidence, risk level and fix.
+  - returns a verdict and findings with `file:line` evidence, risk level and fix;
+  - adds checklists per app type (AI, subscriptions, UGC, kids, health, games, macOS, crypto, VPN);
+  - adds an entitlements audit and the six-part review notes Apple expects for new apps.
+- **Store assets done right:**
+  - every screenshot, app preview, icon, product-page header, search-results and In-App Event spec;
+  - the list of things Apple rejects in store art;
+  - a capture-and-compose pipeline;
+  - a validator (`check_assets.py`) for exact sizes, alpha channel and format.
 - **Project hygiene:**
   - launch screen and orientation rules of the iOS 27 SDK;
   - sandbox and hardened runtime;
@@ -124,6 +131,7 @@ Just ask, for example:
 - *"will Apple reject this app? Audit it before I submit"*;
 - *"notarize my Mac app"*;
 - *"prepare the Apple Watch screenshots"*;
+- *"check my screenshots and header art before upload"*;
 - *"get Firebase ready for production"*;
 - *"why can't I add for review?"*.
 
@@ -152,11 +160,13 @@ skills/app-store-release/
     platforms.md              iOS, iPadOS, macOS, watchOS, visionOS, tvOS, React Native/Expo/Flutter, TestFlight
     backends.md               CloudKit, Firebase, Supabase, servers, push, IAP, accounts
     asc-api.md                driving App Store Connect quickly and verifiably
-    review-audit.md           guideline audit: what to grep, risk levels, report format
+    review-audit.md           guideline audit: what to grep, app-type checklists, entitlements, review notes
+    store-assets.md           screenshots, previews, icon, header/search art: specs, rules, pipeline, upload
     web-pages.md              support/privacy/marketing pages and hosting
   templates/
     ExportOptions.plist                 App Store Connect upload
     ExportOptions-DeveloperID.plist     Mac direct distribution
+    check_assets.py                     validates store images (size, alpha, format)
 ```
 Claude reads only the reference files that apply to the app in front of it.
 
@@ -185,4 +195,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-<sub>Keywords: App Store Review Guidelines audit, app rejection checker, React Native App Store, Expo EAS submit, Flutter iOS release, Agent Skills, SKILL.md, Claude Code skill, Codex skill, Cursor skill, GitHub Copilot skill, Gemini CLI skill, ChatGPT instructions, Claude skill, Agent Skills, Claude Code plugin, Anthropic, App Store Connect, App Store submission, iOS app release, TestFlight, Xcode archive upload, macOS notarization, Developer ID, Mac App Store, watchOS, visionOS, Apple Vision Pro, tvOS, iPadOS, App Store screenshots sizes, App Privacy, privacy policy generator, support page, GitHub Pages, Vercel, CloudKit production, Firebase, Supabase, APNs, StoreKit, in-app purchases, Add for Review checklist.</sub>
+<sub>Keywords: App Store screenshots sizes 2026, app preview specs, product page header, search results asset, App Store preflight, App Store Review Guidelines audit, app rejection checker, React Native App Store, Expo EAS submit, Flutter iOS release, Agent Skills, SKILL.md, Claude Code skill, Codex skill, Cursor skill, GitHub Copilot skill, Gemini CLI skill, ChatGPT instructions, Claude skill, Agent Skills, Claude Code plugin, Anthropic, App Store Connect, App Store submission, iOS app release, TestFlight, Xcode archive upload, macOS notarization, Developer ID, Mac App Store, watchOS, visionOS, Apple Vision Pro, tvOS, iPadOS, App Store screenshots sizes, App Privacy, privacy policy generator, support page, GitHub Pages, Vercel, CloudKit production, Firebase, Supabase, APNs, StoreKit, in-app purchases, Add for Review checklist.</sub>

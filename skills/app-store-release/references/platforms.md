@@ -33,13 +33,16 @@ Read the section for every platform the app ships on. Apple's own reference for 
   - `ITSAppUsesNonExemptEncryption`.
 - **Layout:** use size classes and geometry, not device checks. For foldables, check the folded and open sizes. Apple's resizability guidance applies.
 - **Screenshots:**
-  - Provide the largest iPhone class you support, e.g. 6.9": 1320×2868 or 1290×2796 portrait.
-  - Smaller classes scale from it unless you upload them. Accepted 6.3"-class sizes include 1206×2622 and 1179×2556.
-  - Landscape is the same numbers swapped. A foldable iPhone, when offered by ASC, takes its own set (e.g. 2853×2007).
-- **Product page art** (2026 ASC):
-  - header 5244×2950 PNG (or 3840×1646);
-  - search-results image 3840×2560 (or 5244×2950 / 1920×1280).
-- **App preview videos** (optional): 15–30 s, recorded on device or simulator, same aspect as the screenshot class.
+  - Ship the largest class: 6.9" at **1320×2868** (or 1290×2796 / 1260×2736). Smaller iPhones scale from it.
+  - The 6.3" class (1206×2622 / 1179×2556) is accepted too.
+  - Landscape is the same numbers swapped.
+  - A foldable iPhone (iPhone Duo) takes its own set: outer 1398×2034, inner 2007×2853.
+  - Full table: `store-assets.md`.
+- **Product page art** (iOS 27+ viewers):
+  - header 21:9 at 3840×1646;
+  - search results 3:2, from 1920×1280 to 3840×2560;
+  - or one universal 16:9 asset at **5244×2950 PNG** for both.
+- **App preview videos** (optional): 15–30 s, iPhone resolution 886×1920 (landscape 1920×886), ≤ 30 fps, no device frames. Details in `store-assets.md`.
 
 ## iPadOS
 
