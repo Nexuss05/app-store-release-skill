@@ -55,6 +55,14 @@ It started from shipping a real SwiftUI + CloudKit app in 2026, and was then gen
 - **Backend production readiness** before review.
 - **The complete "Add for Review" checklist**, a review notes template, and what to do after a rejection.
 
+### Store graphics at a glance
+
+<p align="center">
+  <img src="assets/store-graphics-sizes.png" alt="App Store graphics drawn to scale: universal 5244×2950 PNG, product page header 3840×1646, search results 3840×2560, iPhone 6.9-inch 1320×2868, iPad 13-inch 2064×2752, foldable iPhone 2007×2853, app preview 886×1920, app icon 1024×1024, Apple Watch 422×514" width="100%">
+</p>
+
+The skill knows every size and rule shown above, and `check_assets.py` checks your files against them before upload.
+
 ## Install
 
 ### Option A: as a Claude Code plugin (recommended)
