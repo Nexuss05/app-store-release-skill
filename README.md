@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="App Store Release, a Claude Code skill to ship iOS, iPadOS, macOS, watchOS, visionOS and tvOS apps from Xcode to App Store review" width="100%">
+  <img src="assets/banner-dither.png" alt="App Store Release, a Claude Code skill to ship iOS, iPadOS, macOS, watchOS, visionOS and tvOS apps from Xcode to App Store review" width="100%">
 </p>
 
 <p align="center">
