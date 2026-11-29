@@ -2,7 +2,7 @@
 
 Fast, scriptable and verifiable alternative to clicking through ASC. It works the same for every platform (iOS, macOS, tvOS, visionOS, watchOS): each platform has its own `appStoreVersions` with `platform` = `IOS`, `MAC_OS`, `TV_OS`, `VISION_OS`. watchOS lives inside the iOS version.
 
-Run `fetch` inside an ASC tab (e.g. Claude in Chrome's JavaScript tool). The page's session cookies authenticate it.
+Run `fetch` inside an ASC tab with any browser tool that can execute JavaScript in the page (e.g. Claude in Chrome, a Playwright/Chrome DevTools MCP, or the browser console). The page's session cookies authenticate it.
 - Writes need the header `X-Csrf-Itc: [asc-ui]`.
 - Keep each script call short (~40 s). For long waits, loop a few 10–12 s sleeps per call.
 - This is the private API the ASC web app itself uses. It can change; if a call 404s, fall back to the UI.

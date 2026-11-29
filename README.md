@@ -8,9 +8,9 @@
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20watchOS%20%7C%20visionOS%20%7C%20tvOS-black">
 </p>
 
-# App Store Release: a Claude Code skill for shipping Apple apps
+# App Store Release: an AI agent skill for shipping Apple apps (Claude Code, Codex, Cursor, Copilot…)
 
-**A Claude Code skill (and plugin) that takes an iOS, iPadOS, macOS, watchOS, visionOS or tvOS app from Xcode to "Add for Review" in App Store Connect.** On the Mac it can also take an app to a notarized download.
+**An [Agent Skill](https://agentskills.io) and Claude Code plugin that takes an iOS, iPadOS, macOS, watchOS, visionOS or tvOS app from Xcode to "Add for Review" in App Store Connect.** On the Mac it can also take an app to a notarized download.
 
 It started from shipping a real SwiftUI + CloudKit app in 2026, and was then generalized to every Apple platform and to the most common backends. It records the traps that cost time along the way.
 
@@ -76,6 +76,36 @@ Use `<project>/.claude/skills/` instead to enable it for one project only.
 
 The exact menu labels may change; see Anthropic's help article on using skills in Claude.
 
+### Option D: Codex, Cursor, GitHub Copilot, Gemini CLI and other agents
+
+The skill follows the open [Agent Skills](https://agentskills.io) format (`SKILL.md` + folders), which many coding agents read. The easiest way to install it into any of them is the [`skills`](https://github.com/vercel-labs/skills) CLI:
+
+```bash
+npx skills add Nexuss05/app-store-release-skill            # asks which agents you use
+npx skills add Nexuss05/app-store-release-skill -g -a codex   # one agent, for all projects
+```
+
+Manual install is just copying `skills/app-store-release/` into the agent's skills folder:
+
+| Agent | All projects | One project |
+|---|---|---|
+| OpenAI Codex | `~/.codex/skills/` | `.agents/skills/` |
+| Cursor | `~/.cursor/skills/` | `.agents/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` | `.agents/skills/` |
+| Gemini CLI | `~/.gemini/skills/` | `.agents/skills/` |
+| Windsurf | `~/.codeium/windsurf/skills/` | `.windsurf/skills/` |
+| OpenCode | `~/.config/opencode/skills/` | `.agents/skills/` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+
+The paths come from the `skills` CLI and change as agents evolve, so check your agent's docs if one isn't picked up.
+
+### Option E: ChatGPT, Gemini and any other AI (single file)
+
+For assistants that don't read skill folders, download **[`dist/app-store-release.md`](dist/app-store-release.md)**. It is one self-contained file: the workflow, every reference and the templates. You can:
+- add it as **knowledge** to a custom GPT, a Gemini Gem or a Claude Project;
+- paste it into custom instructions or a rules file (`AGENTS.md`, `.cursor/rules/`, `.github/copilot-instructions.md`);
+- attach it to a chat and say *"follow this playbook to publish my app"*.
+
 ## Use it
 
 Just ask, for example:
@@ -101,7 +131,8 @@ These stay with you, by design:
 ## Structure
 
 ```
-.claude-plugin/               plugin + marketplace manifests
+.claude-plugin/               Claude Code plugin + marketplace manifests
+dist/                         single-file version + zip (built by scripts/build-dist.sh)
 skills/app-store-release/
   SKILL.md                    the workflow (always loaded)
   references/
@@ -140,4 +171,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-<sub>Keywords: Claude Code skill, Claude skill, Agent Skills, Claude Code plugin, Anthropic, App Store Connect, App Store submission, iOS app release, TestFlight, Xcode archive upload, macOS notarization, Developer ID, Mac App Store, watchOS, visionOS, Apple Vision Pro, tvOS, iPadOS, App Store screenshots sizes, App Privacy, privacy policy generator, support page, GitHub Pages, Vercel, CloudKit production, Firebase, Supabase, APNs, StoreKit, in-app purchases, Add for Review checklist.</sub>
+<sub>Keywords: Agent Skills, SKILL.md, Claude Code skill, Codex skill, Cursor skill, GitHub Copilot skill, Gemini CLI skill, ChatGPT instructions, Claude skill, Agent Skills, Claude Code plugin, Anthropic, App Store Connect, App Store submission, iOS app release, TestFlight, Xcode archive upload, macOS notarization, Developer ID, Mac App Store, watchOS, visionOS, Apple Vision Pro, tvOS, iPadOS, App Store screenshots sizes, App Privacy, privacy policy generator, support page, GitHub Pages, Vercel, CloudKit production, Firebase, Supabase, APNs, StoreKit, in-app purchases, Add for Review checklist.</sub>

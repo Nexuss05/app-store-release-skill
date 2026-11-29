@@ -20,7 +20,7 @@ Templates are in `templates/` (ExportOptions for App Store and Developer ID).
 
 ## Your defaults (fill in once)
 
-Before the first use, ask the user for these and remember them (memory or CLAUDE.md). Never guess them, and never invent personal data.
+Before the first use, ask the user for these and remember them (agent memory, `CLAUDE.md`, `AGENTS.md` or your agent's rules file). Never guess them, and never invent personal data.
 
 | Key | Example |
 |---|---|
