@@ -26,11 +26,12 @@ It started from shipping a real SwiftUI + CloudKit app in 2026, and was then gen
 ## What it does
 
 - **Pre-submission review audit:**
-  - scans your code, build settings and Store metadata against Apple's App Review Guidelines (Safety, Performance, Business, Design, Legal);
+  - scans your code, build settings and Store metadata against Apple's App Review Guidelines (Safety, Performance, Business, Design, Legal), including the October 2026 update (2.3.14 creative assets, 2.5.19 hidden features, nonconsensual imagery);
   - works for Swift, Objective-C, React Native, Expo and Flutter;
   - returns a verdict and findings with `file:line` evidence, risk level and fix;
   - adds checklists per app type (AI, subscriptions, UGC, kids, health, games, macOS, crypto, VPN);
-  - adds an entitlements audit and the six-part review notes Apple expects for new apps.
+  - covers blocking requirements (SDK, age rating social media questions, medical device status, age-assurance laws, foldable screenshots);
+  - adds an entitlements audit and a fill-in template for the six-part review notes Apple expects for new apps.
 - **Store assets done right:**
   - every screenshot, app preview, icon, product-page header, search-results and In-App Event spec;
   - the list of things Apple rejects in store art;

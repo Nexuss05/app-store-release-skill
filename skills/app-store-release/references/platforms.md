@@ -36,7 +36,7 @@ Read the section for every platform the app ships on. Apple's own reference for 
   - Ship the largest class: 6.9" at **1320×2868** (or 1290×2796 / 1260×2736). Smaller iPhones scale from it.
   - The 6.3" class (1206×2622 / 1179×2556) is accepted too.
   - Landscape is the same numbers swapped.
-  - A foldable iPhone (iPhone Duo) takes its own set: outer 1398×2034, inner 2007×2853.
+  - A foldable iPhone (iPhone Duo) takes its own set: outer 1398×2034, inner 2007×2853. Required for every submission from April 2027.
   - Full table: `store-assets.md`.
 - **Product page art** (iOS 27+ viewers):
   - header 21:9 at 3840×1646;

@@ -8,6 +8,8 @@ Everything visual on the product page: what sizes are accepted, what Apple rejec
 
 If those pages disagree with this file, follow Apple and tell the user what changed.
 
+Since October 2026, guideline **2.3.14** covers creative assets explicitly: assets set expectations, they drive the download, and App Review checks that the app matches them. Show the real app with honest data.
+
 ## Rules for every image
 
 - **Allowed formats:** PNG or JPEG, RGB, **no alpha channel or transparency**. Transparent PNGs are refused, so flatten them onto a solid background.
@@ -25,7 +27,7 @@ If those pages disagree with this file, follow Apple and tell the user what chan
 | iPhone 6.3" / 6.1" (Dynamic Island, medium) | 1206×2622, 1179×2556 | scaled if missing |
 | iPhone 6.1" / 5.8" (Face ID, medium) | 1170×2532, 1125×2436, 1080×2340 | scaled |
 | iPhone 5.5" / 4.7" (Home button) | 1242×2208 / 750×1334 | scaled |
-| Foldable iPhone (iPhone Duo) | outer 1398×2034, inner 2007×2853 | when the app supports it. Check whether ASC requires it for your submission date |
+| Foldable iPhone (iPhone Duo) | outer 1398×2034, inner 2007×2853 | **required for every submission from April 2027**; before that, when the app supports it |
 | iPad 13" | **2064×2752**, 2048×2732 | **required if the app runs on iPad** (smaller iPads scale from it) |
 | Mac, Apple TV, Vision Pro, Apple Watch | see `platforms.md` | each platform has its own set |
 
@@ -38,7 +40,7 @@ If those pages disagree with this file, follow Apple and tell the user what chan
 | Audio | stereo AAC 256 kbps or PCM, 44.1/48 kHz; works muted (autoplay is silent) |
 | Resolution | iPhone 6.9"–5.8": **886×1920** (landscape 1920×886); iPhone 5.5": 1080×1920; 4.7": 750×1334; iPad: 1200×1600; Mac / Apple TV: 1920×1080; Vision Pro: 3840×2160 |
 | Poster frame | defaults to ~5 s; pick it yourself, because it **can't be changed after approval** |
-| Content | screen captures of the real app only: no device frames, no hands, no footage that isn't the app |
+| Content | screen captures of the real app only: no device frames, no hands, no footage that isn't the app. Narration and text overlays are fine |
 
 Recording and export:
 ```bash
@@ -97,7 +99,10 @@ Use the same style for both. Don't repeat the event badge text ("Live Event", "M
 - Other platforms or stores (Android, Google Play…) and competitors' names or logos.
 - UI that isn't in the build under review, or paid features shown as free.
 - Real people's personal data. Use plausible, clearly sample data.
-- Anything unsuitable for a **4+** audience, even if the app is rated higher.
+- Apple device silhouettes in the icon, or Apple product names used as if the app were Apple's.
+- Anything unsuitable for a **4+** audience, even if the app is rated higher: gore, sexual content, drugs, self-harm, hate, profanity, weapons pointed at the viewer.
+
+Also: use inclusive imagery, localize every text overlay for each language, and keep it readable at small sizes.
 
 ## Capture and compose
 

@@ -208,20 +208,20 @@ Run the **review audit** first (`references/review-audit.md`): it scans the code
 - [ ] Name, subtitle, description, keywords, promotional text (and What's New for updates) in every locale.
 - [ ] Support URL in every version locale; Privacy Policy URL in every app-info locale.
 - [ ] Every required screenshot class for every platform. iPad 13" is required if the build supports iPad.
-- [ ] App Privacy published. Age rating, content rights, copyright.
+- [ ] App Privacy published. Age rating (including the social media questions), content rights, copyright. Regulated medical device status answered if distributing in the EEA, UK or US (`review-audit.md`).
 - [ ] Pricing and Availability → **current price** set (Free counts, but must be saved explicitly).
 - [ ] Pricing and Availability → **app availability** set: available in at least one country/region, matching what the user chose. Region-specific documents done, or those regions excluded (e.g. China mainland).
 - [ ] In-app purchases (if any): products "Ready to Submit" and selected on the version; Paid Apps agreement active.
 - [ ] App Review information:
   - contact;
-  - demo account, **or** "Sign-in required" unchecked;
+  - demo account valid for at least two weeks, **or** "Sign-in required" unchecked;
   - review notes in English;
   - demo video when hardware, two devices or a hard-to-reach state is involved.
 - [ ] Export compliance answered (or `ITSAppUsesNonExemptEncryption`).
 - [ ] Backend in production and verified (§7).
 - [ ] Release option chosen (automatic, manual, scheduled; phased release for updates).
 
-Review notes (English, ≤4000 chars). For a new app or a major version, use the six-part structure in `references/review-audit.md`:
+Review notes (English, ≤4000 chars). For a new app or a major version, fill in the template in `references/review-audit.md` ("Review notes for a new app or a major version"). It has six parts:
 1. device screen recording;
 2. purpose;
 3. access and demo credentials, feature flags, new features described specifically;
@@ -229,26 +229,7 @@ Review notes (English, ≤4000 chars). For a new app or a major version, use the
 5. regional differences;
 6. regulated-industry documents.
 
-```
-<App> is … (purpose: the problem it solves and for whom; any accessory it needs, sold separately).
-
-HOW TO GET STARTED
-Exact steps and button names; demo account or "no login needed"; feature flags and how to enable them.
-
-TESTING WITHOUT <HARDWARE / SECOND DEVICE>
-What can be skipped, what still works, what is expected to fail.
-
-EXTERNAL SERVICES
-Auth, payments, AI providers (and where the AI consent appears), analytics, storage.
-
-REGIONAL DIFFERENCES
-None — the app works the same in every region. (Or describe them.)
-
-PRIVACY AND PERMISSIONS
-Where data lives, encryption, retention; each permission and why.
-
-A screen recording on a physical device is attached.   ← only if it is
-```
+For a small update, specific What's New-style notes on what changed and how to reach it are enough.
 
 ## 10. After submission
 
