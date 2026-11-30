@@ -103,7 +103,7 @@ Before every submission:
   - no external purchase links unless the current entitlements allow them.
 - **Testing:** use a StoreKit configuration file in Xcode for local tests, then Sandbox testers (ASC → Users and Access → Sandbox) on TestFlight.
 - **Server side** (optional): App Store Server API and App Store Server Notifications v2 for entitlement state. Verify JWS transactions.
-- **Free apps** with no IAP can skip all of this. Set the price tier to Free in Pricing and Availability.
+- **Free apps** with no IAP can skip all of this. They still need the price set to Free **and** availability set up in Pricing and Availability: neither is applied by default (see "Pricing and Availability" in §3 of the playbook).
 
 ## Accounts and sign-in
 

@@ -14,7 +14,7 @@ The guidelines change several times a year. Before trusting a rule here, check i
    - Whether there are accounts, payments, user-generated content (UGC), AI generation, kids content, health, location, VPN, gambling or crypto.
 2. **Read only the sections that apply** (below). An app with no payments skips 3.1. An app with no UGC skips most of 1.2.
 3. **Search the code** with the patterns in the "What to grep for" table, then **open each hit** and read the surrounding code. A match alone is not a finding.
-4. **Check the metadata** in ASC (or the repo's metadata files): name, subtitle, keywords, description, screenshots, header/search art, review notes.
+4. **Check the metadata** in ASC (or the repo's metadata files): name, subtitle, keywords, description, screenshots, header/search art, review notes. Also confirm that Pricing and Availability has a **current price** and an **app availability** with at least one country/region (`asc-api.md` has the reads). Either one missing blocks "Add for Review": report it as **Blocked**.
 5. **Report** in the format at the end, most severe first. Then offer to fix the code-level findings. Never change metadata in ASC or submit without the user's go-ahead.
 
 ### Evidence rules (avoid false alarms)

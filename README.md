@@ -149,7 +149,7 @@ Just ask, for example:
 
 The skill loads automatically when it fits the request. You can also call it directly: `/app-store-release` (as a plugin: `/app-store-release:app-store-release`).
 
-On first use Claude asks for your **defaults**: Team ID, bundle ID pattern, copyright, languages, support email, hosting, price. Put them in your `CLAUDE.md` or let Claude remember them, so you're only asked once. The skill itself contains no personal data.
+On first use Claude asks for your **defaults**: Team ID, bundle ID pattern, copyright, languages, support email, hosting, price and availability (countries). Put them in your `CLAUDE.md` or let Claude remember them, so you're only asked once. The skill itself contains no personal data.
 
 ### What Claude will *not* do on its own
 

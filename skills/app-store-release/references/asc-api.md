@@ -24,6 +24,10 @@ const patch = (type,id,attributes) => fetch(`/iris/v1/${type}/${id}`,{method:'PA
 | Review info | `appStoreVersions/<vid>/appStoreReviewDetail` | `appStoreReviewDetails/<id>` {notes, demoAccountRequired, contact…}. If none exists, POST `appStoreReviewDetails` with relationship `appStoreVersion` |
 | Review attachments | `appStoreReviewDetails/<id>/appStoreReviewAttachments` (assetDeliveryState COMPLETE) | use the page's file input (below) |
 | App Privacy published? | `/iris/v1/apps/<appId>/dataUsagePublishState` | in the UI |
+| Current price set? | `/iris/v1/apps/<appId>/appPriceSchedule?include=manualPrices,baseTerritory`: needs at least one manual price for the base territory | in the UI: Pricing and Availability → App price |
+| Availability set? | `/iris/v1/apps/<appId>/appAvailabilityV2?include=territoryAvailabilities&limit[territoryAvailabilities]=200`: count entries with `available: true` | in the UI: Pricing and Availability → App availability |
+
+For price and availability, empty data or a 404 usually means "never set", but can also mean the endpoint changed. Open the Pricing and Availability page to tell which before reporting it.
 
 ## Lessons learned
 - **Name uniqueness false alarms.** Saving several locales at once with the same name can return "app name … already being used". Save the primary locale first, then PATCH each other locale **one at a time**.

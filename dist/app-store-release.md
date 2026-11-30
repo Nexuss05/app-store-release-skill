@@ -32,6 +32,7 @@ Before the first use, ask the user for these and remember them (agent memory, `C
 | Where the web pages live | GitHub Pages, Vercel or own domain |
 | GitHub account for repos | `your-username` |
 | Default price | Free |
+| Default availability | All countries/regions, new ones added automatically |
 
 ## Ground rules
 
@@ -60,6 +61,7 @@ Ask only what's missing, in one question round:
 - **Name.** Max 30 characters, unique store-wide. Default to the bare brand; add a tagline only if the user wants one.
 - **Bundle ID**, primary category and secondary category.
 - **Business model:** free, paid, in-app purchases, subscriptions, ads.
+- **Price and availability:** the app's price (Free or an amount, in which base country/region), the countries/regions where it's sold (all, or which to include/exclude), whether new countries are added automatically, and, for iPhone/iPad apps, whether it should also appear on Apple-silicon Macs and Vision Pro. Use the defaults if the user has them, but say which ones you're applying.
 - **Accounts:** none, Sign in with Apple, email, social. If there's a login, a reviewer demo account is needed.
 - **Backend:** none, CloudKit, Firebase, Supabase, own server or serverless. Also: push notifications?
 - **Languages**, pages hosting, contact email, release mode (automatic or manual, phased release).
@@ -113,9 +115,31 @@ xcodebuild -exportArchive -archivePath build/release/<App>.xcarchive \
   - **age rating** questionnaire (tiers 4+, 9+, 13+, 16+, 18+);
   - **content rights**;
   - **App Privacy** (data types, linked or not, tracking), and publish it;
-  - **Pricing and Availability**: price, countries, availability on Apple-silicon Macs and Vision Pro for iPhone/iPad apps;
+  - **Pricing and Availability**: both parts, see below;
   - EU **trader status** (DSA) if distributing in the EU.
 - Speed and verification: the "asc-api" section below.
+
+### Pricing and Availability (never skip)
+
+This is an app-level page in the sidebar, not on the version page, so it's easy to miss. **A new app has no price and no availability until someone sets them. "Free" is not applied by default**, and without both the app can't be added for review or appear in any store. Do both parts, with the values gathered in §0:
+
+1. **App price → current price.** Use "Add Pricing" (or edit the price schedule):
+   - base country/region (usually the user's own; other storefronts are equalized from it);
+   - price: Free (0) or the chosen amount;
+   - start date: today, unless the user wants a scheduled change.
+
+   Confirm and save. The page must then show a **current price** for the base country.
+2. **App availability.** Use "Set Up Availability" (or "Edit"):
+   - select all countries/regions, or only the ones the user chose;
+   - set "make available in new countries/regions automatically" as the user wants;
+   - regions that need extra documents (e.g. China mainland needs an ICP filing number) must be completed or excluded.
+
+   Confirm and save. The page must then show the **number of countries/regions** the app is available in.
+3. **Other platforms (iPhone/iPad apps only):** availability on Apple-silicon Macs and on Apple Vision Pro, opt in or out as agreed (the "platforms" section below).
+4. **Pre-orders** only if the user asked for them.
+5. **Verify after a reload** (or with the API reads in the "asc-api" section below): current price and the availability count are both shown. If either is still empty, it isn't done.
+
+Price changes and availability are business decisions: if the user hasn't stated them and has no default, ask, don't assume.
 
 ## 4. Metadata per language
 
@@ -183,7 +207,8 @@ Run the **review audit** first (the "review-audit" section below): it scans the 
 - [ ] Support URL in every version locale; Privacy Policy URL in every app-info locale.
 - [ ] Every required screenshot class for every platform. iPad 13" is required if the build supports iPad.
 - [ ] App Privacy published. Age rating, content rights, copyright.
-- [ ] Pricing and Availability. Region-specific documents done, or those regions excluded (e.g. China mainland).
+- [ ] Pricing and Availability → **current price** set (Free counts, but must be saved explicitly).
+- [ ] Pricing and Availability → **app availability** set: available in at least one country/region, matching what the user chose. Region-specific documents done, or those regions excluded (e.g. China mainland).
 - [ ] In-app purchases (if any): products "Ready to Submit" and selected on the version; Paid Apps agreement active.
 - [ ] App Review information:
   - contact;
@@ -225,6 +250,7 @@ A screen recording on a physical device is attached.   ← only if it is
 
 ## 10. After submission
 
+- **"Unable to Add for Review".** ASC lists what's missing. Match each item to the §9 checklist and fix it there. A price or availability that was never set (§3) is one of the most common causes.
 - **Rejection.** Read the guideline cited, and re-run the matching section of the "review-audit" section below. Reply in Resolution Center with specifics, or fix and resubmit. A metadata-only fix doesn't need a new build.
 - **Updates.**
   - New version in ASC, bump the version and build, write What's New.
@@ -509,7 +535,7 @@ Before every submission:
   - no external purchase links unless the current entitlements allow them.
 - **Testing:** use a StoreKit configuration file in Xcode for local tests, then Sandbox testers (ASC → Users and Access → Sandbox) on TestFlight.
 - **Server side** (optional): App Store Server API and App Store Server Notifications v2 for entitlement state. Verify JWS transactions.
-- **Free apps** with no IAP can skip all of this. Set the price tier to Free in Pricing and Availability.
+- **Free apps** with no IAP can skip all of this. They still need the price set to Free **and** availability set up in Pricing and Availability: neither is applied by default (see "Pricing and Availability" in §3 of the playbook).
 
 ### Accounts and sign-in
 
@@ -551,7 +577,7 @@ The guidelines change several times a year. Before trusting a rule here, check i
    - Whether there are accounts, payments, user-generated content (UGC), AI generation, kids content, health, location, VPN, gambling or crypto.
 2. **Read only the sections that apply** (below). An app with no payments skips 3.1. An app with no UGC skips most of 1.2.
 3. **Search the code** with the patterns in the "What to grep for" table, then **open each hit** and read the surrounding code. A match alone is not a finding.
-4. **Check the metadata** in ASC (or the repo's metadata files): name, subtitle, keywords, description, screenshots, header/search art, review notes.
+4. **Check the metadata** in ASC (or the repo's metadata files): name, subtitle, keywords, description, screenshots, header/search art, review notes. Also confirm that Pricing and Availability has a **current price** and an **app availability** with at least one country/region (the "asc-api" section below has the reads). Either one missing blocks "Add for Review": report it as **Blocked**.
 5. **Report** in the format at the end, most severe first. Then offer to fix the code-level findings. Never change metadata in ASC or submit without the user's go-ahead.
 
 #### Evidence rules (avoid false alarms)
@@ -1033,6 +1059,10 @@ const patch = (type,id,attributes) => fetch(`/iris/v1/${type}/${id}`,{method:'PA
 | Review info | `appStoreVersions/<vid>/appStoreReviewDetail` | `appStoreReviewDetails/<id>` {notes, demoAccountRequired, contact…}. If none exists, POST `appStoreReviewDetails` with relationship `appStoreVersion` |
 | Review attachments | `appStoreReviewDetails/<id>/appStoreReviewAttachments` (assetDeliveryState COMPLETE) | use the page's file input (below) |
 | App Privacy published? | `/iris/v1/apps/<appId>/dataUsagePublishState` | in the UI |
+| Current price set? | `/iris/v1/apps/<appId>/appPriceSchedule?include=manualPrices,baseTerritory`: needs at least one manual price for the base territory | in the UI: Pricing and Availability → App price |
+| Availability set? | `/iris/v1/apps/<appId>/appAvailabilityV2?include=territoryAvailabilities&limit[territoryAvailabilities]=200`: count entries with `available: true` | in the UI: Pricing and Availability → App availability |
+
+For price and availability, empty data or a 404 usually means "never set", but can also mean the endpoint changed. Open the Pricing and Availability page to tell which before reporting it.
 
 ### Lessons learned
 - **Name uniqueness false alarms.** Saving several locales at once with the same name can return "app name … already being used". Save the primary locale first, then PATCH each other locale **one at a time**.

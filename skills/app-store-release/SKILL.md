@@ -34,6 +34,7 @@ Before the first use, ask the user for these and remember them (agent memory, `C
 | Where the web pages live | GitHub Pages, Vercel or own domain |
 | GitHub account for repos | `your-username` |
 | Default price | Free |
+| Default availability | All countries/regions, new ones added automatically |
 
 ## Ground rules
 
@@ -62,6 +63,7 @@ Ask only what's missing, in one question round:
 - **Name.** Max 30 characters, unique store-wide. Default to the bare brand; add a tagline only if the user wants one.
 - **Bundle ID**, primary category and secondary category.
 - **Business model:** free, paid, in-app purchases, subscriptions, ads.
+- **Price and availability:** the app's price (Free or an amount, in which base country/region), the countries/regions where it's sold (all, or which to include/exclude), whether new countries are added automatically, and, for iPhone/iPad apps, whether it should also appear on Apple-silicon Macs and Vision Pro. Use the defaults if the user has them, but say which ones you're applying.
 - **Accounts:** none, Sign in with Apple, email, social. If there's a login, a reviewer demo account is needed.
 - **Backend:** none, CloudKit, Firebase, Supabase, own server or serverless. Also: push notifications?
 - **Languages**, pages hosting, contact email, release mode (automatic or manual, phased release).
@@ -115,9 +117,31 @@ xcodebuild -exportArchive -archivePath build/release/<App>.xcarchive \
   - **age rating** questionnaire (tiers 4+, 9+, 13+, 16+, 18+);
   - **content rights**;
   - **App Privacy** (data types, linked or not, tracking), and publish it;
-  - **Pricing and Availability**: price, countries, availability on Apple-silicon Macs and Vision Pro for iPhone/iPad apps;
+  - **Pricing and Availability**: both parts, see below;
   - EU **trader status** (DSA) if distributing in the EU.
 - Speed and verification: `references/asc-api.md`.
+
+### Pricing and Availability (never skip)
+
+This is an app-level page in the sidebar, not on the version page, so it's easy to miss. **A new app has no price and no availability until someone sets them. "Free" is not applied by default**, and without both the app can't be added for review or appear in any store. Do both parts, with the values gathered in §0:
+
+1. **App price → current price.** Use "Add Pricing" (or edit the price schedule):
+   - base country/region (usually the user's own; other storefronts are equalized from it);
+   - price: Free (0) or the chosen amount;
+   - start date: today, unless the user wants a scheduled change.
+
+   Confirm and save. The page must then show a **current price** for the base country.
+2. **App availability.** Use "Set Up Availability" (or "Edit"):
+   - select all countries/regions, or only the ones the user chose;
+   - set "make available in new countries/regions automatically" as the user wants;
+   - regions that need extra documents (e.g. China mainland needs an ICP filing number) must be completed or excluded.
+
+   Confirm and save. The page must then show the **number of countries/regions** the app is available in.
+3. **Other platforms (iPhone/iPad apps only):** availability on Apple-silicon Macs and on Apple Vision Pro, opt in or out as agreed (`platforms.md`).
+4. **Pre-orders** only if the user asked for them.
+5. **Verify after a reload** (or with the API reads in `asc-api.md`): current price and the availability count are both shown. If either is still empty, it isn't done.
+
+Price changes and availability are business decisions: if the user hasn't stated them and has no default, ask, don't assume.
 
 ## 4. Metadata per language
 
@@ -185,7 +209,8 @@ Run the **review audit** first (`references/review-audit.md`): it scans the code
 - [ ] Support URL in every version locale; Privacy Policy URL in every app-info locale.
 - [ ] Every required screenshot class for every platform. iPad 13" is required if the build supports iPad.
 - [ ] App Privacy published. Age rating, content rights, copyright.
-- [ ] Pricing and Availability. Region-specific documents done, or those regions excluded (e.g. China mainland).
+- [ ] Pricing and Availability → **current price** set (Free counts, but must be saved explicitly).
+- [ ] Pricing and Availability → **app availability** set: available in at least one country/region, matching what the user chose. Region-specific documents done, or those regions excluded (e.g. China mainland).
 - [ ] In-app purchases (if any): products "Ready to Submit" and selected on the version; Paid Apps agreement active.
 - [ ] App Review information:
   - contact;
@@ -227,6 +252,7 @@ A screen recording on a physical device is attached.   ← only if it is
 
 ## 10. After submission
 
+- **"Unable to Add for Review".** ASC lists what's missing. Match each item to the §9 checklist and fix it there. A price or availability that was never set (§3) is one of the most common causes.
 - **Rejection.** Read the guideline cited, and re-run the matching section of `references/review-audit.md`. Reply in Resolution Center with specifics, or fix and resubmit. A metadata-only fix doesn't need a new build.
 - **Updates.**
   - New version in ASC, bump the version and build, write What's New.
