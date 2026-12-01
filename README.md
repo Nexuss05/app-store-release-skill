@@ -44,6 +44,7 @@ It started from shipping a real SwiftUI + CloudKit app in 2026, and was then gen
   - export compliance;
   - the XcodeGen trap that silently ships an iPhone app as iPhone + iPad.
 - **Archive, upload, processing.** Multi-platform app records and Universal Purchase.
+- **App Store Connect record:** categories, age rating, App Privacy and **Pricing and Availability**. A new app gets no price and no countries by default, so the skill asks for them, sets both, and checks them after saving.
 - **App Store Connect at speed:**
   - metadata in many languages through the App Store Connect web API (or the official API / fastlane);
   - avoiding the false "name already in use" error;
@@ -208,4 +209,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-<sub>Keywords: App Store screenshots sizes 2026, app preview specs, product page header, search results asset, App Store preflight, App Store Review Guidelines audit, app rejection checker, React Native App Store, Expo EAS submit, Flutter iOS release, Agent Skills, SKILL.md, Claude Code skill, Codex skill, Cursor skill, GitHub Copilot skill, Gemini CLI skill, ChatGPT instructions, Claude skill, Agent Skills, Claude Code plugin, Anthropic, App Store Connect, App Store submission, iOS app release, TestFlight, Xcode archive upload, macOS notarization, Developer ID, Mac App Store, watchOS, visionOS, Apple Vision Pro, tvOS, iPadOS, App Store screenshots sizes, App Privacy, privacy policy generator, support page, GitHub Pages, Vercel, CloudKit production, Firebase, Supabase, APNs, StoreKit, in-app purchases, Add for Review checklist.</sub>
+<sub>Keywords: App Store screenshots sizes 2026, app preview specs, product page header, search results asset, App Store preflight, App Store Review Guidelines audit, App Review Guidelines October 2026, app rejection checker, App Store pricing and availability, React Native App Store, Expo EAS submit, Flutter iOS release, Agent Skills, SKILL.md, Claude Code skill, Codex skill, Cursor skill, GitHub Copilot skill, Gemini CLI skill, ChatGPT instructions, Claude skill, Agent Skills, Claude Code plugin, Anthropic, App Store Connect, App Store submission, iOS app release, TestFlight, Xcode archive upload, macOS notarization, Developer ID, Mac App Store, watchOS, visionOS, Apple Vision Pro, tvOS, iPadOS, App Store screenshots sizes, App Privacy, privacy policy generator, support page, GitHub Pages, Vercel, CloudKit production, Firebase, Supabase, APNs, StoreKit, in-app purchases, Add for Review checklist.</sub>
